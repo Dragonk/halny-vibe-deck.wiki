@@ -1,6 +1,6 @@
 # Headless Server
 
-Run Mistral Vibe Nexus as an always-on server: no GUI, the UI is served over HTTPS and you use it from any browser or the PWA on your phone. Typical setup: a home server or VPS that is always reachable from your LAN/VPN.
+Run Halny Vibe Deck as an always-on server: no GUI, the UI is served over HTTPS and you use it from any browser or the PWA on your phone. Typical setup: a home server or VPS that is always reachable from your LAN/VPN.
 
 ## 1. Install the app
 
@@ -9,17 +9,17 @@ Any Linux install works (AppImage extracted, or the install script — see [Inst
 ```bash
 mkdir -p ~/apps && cd ~/apps
 # download the AppImage from the releases page, then:
-chmod +x vibe-nexus-<version>-x64.AppImage
-./vibe-nexus-<version>-x64.AppImage --appimage-extract
-mv squashfs-root vibe-nexus-<version>
+chmod +x halny-<version>-x64.AppImage
+./halny-<version>-x64.AppImage --appimage-extract
+mv squashfs-root halny-<version>
 ```
 
 ## 2. Set your login and password
 
-The web server requires a login and password. The easiest way is CLI flags — Nexus generates a random salt, hashes the password with **scrypt** and saves it to the app config; the plaintext is never stored:
+The web server requires a login and password. The easiest way is CLI flags — Halny generates a random salt, hashes the password with **scrypt** and saves it to the app config; the plaintext is never stored:
 
 ```bash
-export APPDIR=$HOME/apps/vibe-nexus-<version>
+export APPDIR=$HOME/apps/halny-<version>
 xvfb-run -a $APPDIR/AppRun --no-sandbox --headless --serve \
   --port=8443 --user=yourname --password='your-secret'
 ```
@@ -42,17 +42,17 @@ You should see: `[serve] HTTPS listening on https://0.0.0.0:8443`. Point your br
 
 ## 4. Autostart with systemd
 
-Create `~/.config/systemd/user/mistral-vibe-nexus.service`:
+Create `~/.config/systemd/user/halny-vibe-deck.service`:
 
 ```ini
 [Unit]
-Description=Mistral Vibe Nexus - headless serve (HTTPS :8443)
+Description=Halny Vibe Deck - headless serve (HTTPS :8443)
 After=network.target
 
 [Service]
 Type=simple
-Environment=APPDIR=/home/YOURUSER/apps/vibe-nexus-VERSION
-ExecStart=/usr/bin/xvfb-run -a /home/YOURUSER/apps/vibe-nexus-VERSION/AppRun --no-sandbox --headless --serve --port=8443
+Environment=APPDIR=/home/YOURUSER/apps/halny-VERSION
+ExecStart=/usr/bin/xvfb-run -a /home/YOURUSER/apps/halny-VERSION/AppRun --no-sandbox --headless --serve --port=8443
 Restart=on-failure
 RestartSec=5
 
@@ -64,24 +64,24 @@ Enable it — and make it start at boot **without an open login session** via li
 
 ```bash
 systemctl --user daemon-reload
-systemctl --user enable --now mistral-vibe-nexus
+systemctl --user enable --now halny-vibe-deck
 loginctl enable-linger $USER
 ```
 
 Check status and logs:
 
 ```bash
-systemctl --user status mistral-vibe-nexus
-journalctl --user -u mistral-vibe-nexus -f
+systemctl --user status halny-vibe-deck
+journalctl --user -u halny-vibe-deck -f
 ```
 
 ## 5. Changing the password later
 
 ```bash
-systemctl --user stop mistral-vibe-nexus
+systemctl --user stop halny-vibe-deck
 xvfb-run -a $APPDIR/AppRun --no-sandbox --headless --serve --port=8443 \
   --user=yourname --password='new-secret'    # wait for credentials saved, then Ctrl+C
-systemctl --user start mistral-vibe-nexus
+systemctl --user start halny-vibe-deck
 ```
 
 Credentials are read from the config on each start, so no flags are needed in the unit file.
@@ -89,12 +89,12 @@ Credentials are read from the config on each start, so no flags are needed in th
 ## 6. Updating
 
 ```bash
-systemctl --user stop mistral-vibe-nexus
-cd ~/apps && gh release download -R Dragonk/mistral-vibe-nexus -p 'vibe-nexus-*-x64.AppImage' --clobber
-chmod +x vibe-nexus-<new>-x64.AppImage && ./vibe-nexus-<new>-x64.AppImage --appimage-extract
-mv squashfs-root vibe-nexus-<new>
+systemctl --user stop halny-vibe-deck
+cd ~/apps && gh release download -R Dragonk/halny-vibe-deck -p 'halny-*-x64.AppImage' --clobber
+chmod +x halny-<new>-x64.AppImage && ./halny-<new>-x64.AppImage --appimage-extract
+mv squashfs-root halny-<new>
 # update APPDIR paths in the unit file, then:
-systemctl --user daemon-reload && systemctl --user start mistral-vibe-nexus
+systemctl --user daemon-reload && systemctl --user start halny-vibe-deck
 ```
 
 Desktop installs (install script) can update in place from Settings.
@@ -114,5 +114,5 @@ Desktop installs (install script) can update in place from Settings.
 | Electron aborts with a sandbox/SUID error | Add `--no-sandbox` (or fix chrome-sandbox ownership + mode 4755) |
 | Missing X server / ozone X11 error | Run under `xvfb-run -a` (or set `DISPLAY`) |
 | AppImages require FUSE | Extract with `--appimage-extract` (step 1) |
-| AppRun reports mistral-vibe-nexus not found | Export `APPDIR` to the extracted folder before calling `AppRun` |
+| AppRun reports halny-vibe-deck not found | Export `APPDIR` to the extracted folder before calling `AppRun` |
 | Port already in use | Change with `--port`, or stop the old instance |

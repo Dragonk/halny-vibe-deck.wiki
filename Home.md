@@ -1,10 +1,10 @@
 > **Unofficial project.** This wiki documents a community-built client that is **not affiliated with, endorsed by, or supported by Mistral AI**. The author has no connection to Mistral — the project simply builds on top of Mistral Vibe and the Mistral Vibe CLI. "Mistral" and "Mistral Vibe" are trademarks of Mistral AI.
 
-Welcome to the **Mistral Vibe Nexus** wiki — the documentation for a desktop & web client of the [Mistral Vibe](https://vibe.mistral.ai) AI coding agent.
+Welcome to the **Halny Vibe Deck** wiki — the documentation for a desktop & web client of the [Mistral Vibe](https://vibe.mistral.ai) AI coding agent.
 
-![Chat with the agent](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/chat.png)
+![Chat with the agent](https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/docs/screenshots/chat.png)
 
-Nexus wraps the `vibe-acp` CLI in a full workspace: resumable agent sessions, file tree with preview and editing, a git panel, statistics, remote SSH projects, and a built-in HTTPS server for browser/mobile access.
+Halny wraps the `vibe-acp` CLI in a full workspace: resumable agent sessions, file tree with preview and editing, a git panel, statistics, remote SSH projects, and a built-in HTTPS server for browser/mobile access.
 
 ## What can it do?
 
@@ -19,12 +19,12 @@ Nexus wraps the `vibe-acp` CLI in a full workspace: resumable agent sessions, fi
 
 | File preview & editing | New project | Mobile / PWA |
 | --- | --- | --- |
-| ![Preview](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/file-preview.png) | ![New project](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/new-project.png) | ![Mobile](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/mobile.png) |
+| ![Preview](https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/docs/screenshots/file-preview.png) | ![New project](https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/docs/screenshots/new-project.png) | ![Mobile](https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/docs/screenshots/mobile.png) |
 
 ## Guides
 
 - **[Installation](Installation)** — Windows, Linux (AppImage / install script), running from source, CLI flags
-- **[Headless Server](Headless-Server)** — run Nexus as an always-on server: headless mode, login & password, systemd autostart, updating
+- **[Headless Server](Headless-Server)** — run Halny as an always-on server: headless mode, login & password, systemd autostart, updating
 - **[File Preview & Editing](File-Preview-and-Editing)** — every supported format and the built-in editor
 - **[Sessions & History](Sessions-and-History)** — resume, replay, search, hide/restore
 - **[Remote SSH Projects](Remote-SSH-Projects)** — agent sessions and files on remote hosts
@@ -39,4 +39,4 @@ Nexus wraps the `vibe-acp` CLI in a full workspace: resumable agent sessions, fi
 
 ## Support
 
-Bugs and feature requests: [issue tracker](https://github.com/Dragonk/mistral-vibe-nexus/issues).
+Bugs and feature requests: [issue tracker](https://github.com/Dragonk/halny-vibe-deck/issues).

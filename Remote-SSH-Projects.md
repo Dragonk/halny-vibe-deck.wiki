@@ -3,7 +3,7 @@
 Work on machines you only reach over SSH: the agent session, the file tree, git and file editing all run on the remote host.
 
 ## Adding a remote
-In **Settings → Remote connections** add a connection: a name and the exact SSH command (e.g. `ssh user@host -p 2222`). The remote needs the `mistral-vibe` CLI — Nexus can install it (`uv tool install mistral-vibe`) and checks it with `bash -lc` so PATH from login shells is respected.
+In **Settings → Remote connections** add a connection: a name and the exact SSH command (e.g. `ssh user@host -p 2222`). The remote needs the `mistral-vibe` CLI — Halny can install it (`uv tool install mistral-vibe`) and checks it with `bash -lc` so PATH from login shells is respected.
 
 Each connection defines one or more **locations** (working directories). The sidebar groups remote sessions per location, with a status dot (latency check).
 

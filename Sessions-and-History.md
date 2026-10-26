@@ -4,7 +4,7 @@
 
 The sidebar groups sessions by working directory (project). Press **＋** to start a new session — the picker lets you browse local folders, pick recent ones, or start on a **remote SSH location**. Each project keeps its own sessions; collapsed states are remembered.
 
-![New project picker](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/new-project.png)
+![New project picker](https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/docs/screenshots/new-project.png)
 
 ## Resume
 - Clicking a session loads a **preview** (title, tokens, cost) instantly — without touching the agent

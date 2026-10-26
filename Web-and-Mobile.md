@@ -1,6 +1,6 @@
 # Web & Mobile (Serve / PWA)
 
-Nexus includes a **built-in HTTPS server** — the same UI in a browser, plus an installable PWA for phones.
+Halny includes a **built-in HTTPS server** — the same UI in a browser, plus an installable PWA for phones.
 
 ## Enabling
 - Desktop: **Settings → Serwer** — set login & password and press Start; LAN URLs are shown for convenience
@@ -23,4 +23,4 @@ The mobile layout adapts: hamburger menu, swipeable sidebar and dock, long-press
 - Self-signed TLS by default — bring your own certificate with `--cert`/`--key` for a clean padlock
 - Intended for LAN/VPN use; do not expose to the public internet with only built-in auth
 
-![Mobile UI](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/mobile.png)
+![Mobile UI](https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/docs/screenshots/mobile.png)

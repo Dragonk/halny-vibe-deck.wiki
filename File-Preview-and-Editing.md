@@ -1,8 +1,8 @@
 # File Preview & Editing
 
-Nexus has a built-in viewer and editor for most file types, so you rarely need to leave the app.
+Halny has a built-in viewer and editor for most file types, so you rarely need to leave the app.
 
-![File preview with CodeMirror](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/file-preview.png)
+![File preview with CodeMirror](https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/docs/screenshots/file-preview.png)
 
 ## Opening files
 

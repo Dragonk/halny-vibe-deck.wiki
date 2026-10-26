@@ -1,6 +1,6 @@
 # Development
 
-Nexus is an Electron + React + Vite application talking to the `vibe-acp` CLI over ACP (JSON-RPC over stdio).
+Halny is an Electron + React + Vite application talking to the `vibe-acp` CLI over ACP (JSON-RPC over stdio).
 
 ## Layout
 
