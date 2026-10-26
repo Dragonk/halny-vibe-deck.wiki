@@ -1,3 +1,5 @@
+> **Unofficial project.** This wiki documents a community-built client that is **not affiliated with, endorsed by, or supported by Mistral AI**. The author has no connection to Mistral — the project simply builds on top of Mistral Vibe and the Mistral Vibe CLI. "Mistral" and "Mistral Vibe" are trademarks of Mistral AI.
+
 Welcome to the **Mistral Vibe Nexus** wiki — the documentation for a desktop & web client of the [Mistral Vibe](https://vibe.mistral.ai) AI coding agent.
 
 ![Chat with the agent](https://raw.githubusercontent.com/Dragonk/mistral-vibe-nexus/main/docs/screenshots/chat.png)
