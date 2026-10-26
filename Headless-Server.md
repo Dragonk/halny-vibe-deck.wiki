@@ -9,8 +9,8 @@ Any Linux install works (AppImage extracted, or the install script — see [Inst
 ```bash
 mkdir -p ~/apps && cd ~/apps
 # download the AppImage from the releases page, then:
-chmod +x halny-<version>-x64.AppImage
-./halny-<version>-x64.AppImage --appimage-extract
+chmod +x halny-vibe-deck-<version>-x64.AppImage
+./halny-vibe-deck-<version>-x64.AppImage --appimage-extract
 mv squashfs-root halny-<version>
 ```
 

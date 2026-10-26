@@ -14,21 +14,21 @@
 curl -fsSL https://raw.githubusercontent.com/Dragonk/halny-vibe-deck/main/scripts/install-linux.sh | bash
 ```
 
-Installs into `~/.local/share/halny/app`, adds the `halny` command to `~/.local/bin` and a desktop entry. Re-run to upgrade; in-app self-update works too.
+Installs into `~/.local/share/halny-vibe-deck/app`, adds the `halny` command to `~/.local/bin` and a desktop entry. Re-run to upgrade; in-app self-update works too.
 
 ### AppImage
 
-Download `halny-<version>-x64.AppImage` from [releases](https://github.com/Dragonk/halny-vibe-deck/releases):
+Download `halny-vibe-deck-<version>-x64.AppImage` from [releases](https://github.com/Dragonk/halny-vibe-deck/releases):
 
 ```bash
-chmod +x halny-<version>-x64.AppImage
-./halny-<version>-x64.AppImage
+chmod +x halny-vibe-deck-<version>-x64.AppImage
+./halny-vibe-deck-<version>-x64.AppImage
 ```
 
 If your system has no FUSE (common on servers), extract it once and run the extracted app:
 
 ```bash
-./halny-<version>-x64.AppImage --appimage-extract
+./halny-vibe-deck-<version>-x64.AppImage --appimage-extract
 mv squashfs-root halny
 APPDIR="$PWD/halny" ./halny/AppRun
 ```
