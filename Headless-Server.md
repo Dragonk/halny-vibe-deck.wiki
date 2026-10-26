@@ -4,7 +4,7 @@ Run Halny Vibe Deck as an always-on server: no GUI, the UI is served over HTTPS 
 
 ## 1. Install the app
 
-Any Linux install works (AppImage extracted, or the install script — see [Installation](Installation)). On a server without FUSE, extract the AppImage:
+Any Linux install works (AppImage extracted, the Linux zip unpacked, or the install script — see [Installation](Installation)). On a server without FUSE, extract the AppImage:
 
 ```bash
 mkdir -p ~/apps && cd ~/apps
@@ -14,13 +14,21 @@ chmod +x halny-vibe-deck-<version>-x64.AppImage
 mv squashfs-root halny-<version>
 ```
 
-## 2. Set your login and password
-
-The web server requires a login and password. The easiest way is CLI flags — Halny generates a random salt, hashes the password with **scrypt** and saves it to the app config; the plaintext is never stored:
+Alternatively, download `halny-vibe-deck-linux-x64.zip` from the releases and unpack it — no FUSE needed either:
 
 ```bash
-export APPDIR=$HOME/apps/halny-<version>
-xvfb-run -a $APPDIR/AppRun --no-sandbox --headless --serve \
+mkdir -p ~/apps/halny-<version>
+unzip halny-vibe-deck-linux-x64.zip -d ~/apps/halny-<version>
+```
+
+Both layouts end up with the `halny-vibe-deck` executable in the app folder. Run that binary directly — there is no `AppRun` in the zip layout, and calling the binary works for both.
+
+## 2. Set your login and password
+
+The web server requires a login and password. The easiest way is CLI flags — Halny generates a random salt, hashes the password with **scrypt** and saves it to the app config; the plaintext is never stored. Username must be at least 3 characters, password at least 6.
+
+```bash
+xvfb-run -a ~/apps/halny-<version>/halny-vibe-deck --no-sandbox --headless --serve \
   --port=8443 --user=yourname --password='your-secret'
 ```
 
@@ -31,7 +39,7 @@ Stop it with Ctrl+C once you see the `[serve] credentials saved for user: yourna
 ## 3. Run headless
 
 ```bash
-xvfb-run -a $APPDIR/AppRun --no-sandbox --headless --serve --port=8443
+xvfb-run -a ~/apps/halny-<version>/halny-vibe-deck --no-sandbox --headless --serve --port=8443
 ```
 
 - `--headless` — no window is created; the server runs without a desktop session
@@ -51,8 +59,7 @@ After=network.target
 
 [Service]
 Type=simple
-Environment=APPDIR=/home/YOURUSER/apps/halny-VERSION
-ExecStart=/usr/bin/xvfb-run -a /home/YOURUSER/apps/halny-VERSION/AppRun --no-sandbox --headless --serve --port=8443
+ExecStart=/usr/bin/xvfb-run -a /home/YOURUSER/apps/halny-VERSION/halny-vibe-deck --no-sandbox --headless --serve --port=8443
 Restart=on-failure
 RestartSec=5
 
@@ -79,7 +86,7 @@ journalctl --user -u halny-vibe-deck -f
 
 ```bash
 systemctl --user stop halny-vibe-deck
-xvfb-run -a $APPDIR/AppRun --no-sandbox --headless --serve --port=8443 \
+xvfb-run -a ~/apps/halny-<version>/halny-vibe-deck --no-sandbox --headless --serve --port=8443 \
   --user=yourname --password='new-secret'    # wait for credentials saved, then Ctrl+C
 systemctl --user start halny-vibe-deck
 ```
@@ -93,7 +100,7 @@ systemctl --user stop halny-vibe-deck
 cd ~/apps && gh release download -R Dragonk/halny-vibe-deck -p 'halny-*-x64.AppImage' --clobber
 chmod +x halny-<new>-x64.AppImage && ./halny-<new>-x64.AppImage --appimage-extract
 mv squashfs-root halny-<new>
-# update APPDIR paths in the unit file, then:
+# update the halny-<new> path in the unit file, then:
 systemctl --user daemon-reload && systemctl --user start halny-vibe-deck
 ```
 
@@ -113,6 +120,6 @@ Desktop installs (install script) can update in place from Settings.
 | Serve credentials not configured | Set login and password first (step 2) |
 | Electron aborts with a sandbox/SUID error | Add `--no-sandbox` (or fix chrome-sandbox ownership + mode 4755) |
 | Missing X server / ozone X11 error | Run under `xvfb-run -a` (or set `DISPLAY`) |
-| AppImages require FUSE | Extract with `--appimage-extract` (step 1) |
-| AppRun reports halny-vibe-deck not found | Export `APPDIR` to the extracted folder before calling `AppRun` |
+| AppImages require FUSE | Extract with `--appimage-extract` (step 1) or use the Linux zip |
+| `AppRun: not found` | The zip layout has no `AppRun` — call the `halny-vibe-deck` binary directly instead (works for both layouts) |
 | Port already in use | Change with `--port`, or stop the old instance |

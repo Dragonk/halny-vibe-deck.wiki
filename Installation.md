@@ -30,7 +30,7 @@ If your system has no FUSE (common on servers), extract it once and run the extr
 ```bash
 ./halny-vibe-deck-<version>-x64.AppImage --appimage-extract
 mv squashfs-root halny
-APPDIR="$PWD/halny" ./halny/AppRun
+"$PWD/halny/halny-vibe-deck"
 ```
 
 See **[Headless Server](Headless-Server)** for running it as a service without a GUI.
