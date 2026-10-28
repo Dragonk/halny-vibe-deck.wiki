@@ -153,6 +153,7 @@ Keep the previous version folder as a rollback: point the unit's
 | `AppRun: not found` | The zip layout has no `AppRun` — call the `halny-vibe-deck` binary directly instead (works for both layouts) |
 | Port already in use | Change with `--port`, or stop the old instance |
 | Reverse proxy reports 521; process alive but no response | Wedged main loop — with the v1.0.28 watchdog unit systemd restarts it within 90 s; look for `[loop]` lag lines in the journal (v1.0.29+) to find the cause |
+| Web client shows „Connection to the app server was lost” while resuming a big session | The whole session history travels as one WebSocket frame; on slow links the flush outlasted the heartbeat and the server dropped the client mid-resume. Fixed in v1.0.32 (compressed frames + flush-aware heartbeat + parked-and-replayed calls during reconnect); watch `[serve] ws ...` journal lines to diagnose disconnects |
 | Service restarts every ~90 s although it serves fine (no `[loop]` lines) | Chromium moved the browser process out of the unit cgroup into an `app-*.scope`, so the watchdog never saw the pings — fixed in v1.0.31 (`[systemd] self-heal` lines in the journal confirm it); update to >= 1.0.31 |
 | `journalctl --user` shows no new entries | Read logs via `sudo journalctl _UID=<uid> --since '...'` instead |
 | In-app update left the service down | Fixed in v1.0.29 (systemd-aware restart); on older versions update manually (section 6) |
