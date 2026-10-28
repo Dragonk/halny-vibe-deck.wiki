@@ -15,7 +15,7 @@ Halny includes a **built-in HTTPS server** — the same UI in a browser, plus an
 1. Open the URL in your mobile browser and log in
 2. Use **Add to Home Screen** — the app installs as a standalone PWA with offline shell caching
 
-The mobile layout adapts: hamburger menu, swipeable sidebar and dock, long-press context menus, safe-area padding.
+The mobile layout adapts: hamburger menu, swipeable sidebar and dock, long-press context menus, safe-area padding. Floating action buttons (new chat, file actions) hide themselves when they would overlap the open drawer, the “New project…” pill replaces the desktop toolbar button, and theme/logout live at the bottom of the sidebar's Settings section — no duplicated top-bar controls.
 
 ## Security
 - Login & password (scrypt-hashed), rate-limited per IP
