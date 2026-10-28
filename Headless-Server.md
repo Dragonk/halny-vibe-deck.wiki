@@ -58,7 +58,15 @@ Description=Halny Vibe Deck - headless serve (HTTPS :8443)
 After=network.target
 
 [Service]
-Type=simple
+# v1.0.28+: the app integrates with systemd (sd_notify). Type=notify means
+# the unit only reports "active" after the app confirms it is ready, and
+# WatchdogSec restarts the service automatically if the process ever
+# wedges (port open but nothing answered - the silent 521 behind a reverse
+# proxy). NotifyAccess=all is required because the app runs as a child of
+# xvfb-run, not as the unit's MainPID.
+Type=notify
+NotifyAccess=all
+WatchdogSec=90
 ExecStart=/usr/bin/xvfb-run -a /home/YOURUSER/apps/halny-VERSION/halny-vibe-deck --no-sandbox --headless --serve --port=8443
 Restart=on-failure
 RestartSec=5
@@ -81,6 +89,16 @@ Check status and logs:
 systemctl --user status halny-vibe-deck
 journalctl --user -u halny-vibe-deck -f
 ```
+
+Verify the watchdog is armed (v1.0.28+):
+
+```bash
+systemctl --user show halny-vibe-deck -p Type,NotifyAccess,WatchdogUSec,ActiveState
+# expected: Type=notify  NotifyAccess=all  WatchdogUSec=1min 30s  ActiveState=active
+```
+
+> If `journalctl --user` ever stops showing new entries on your system,
+> read the same logs with `sudo journalctl _UID=$(id -u) --since '...'`.
 
 ## 5. Changing the password later
 
@@ -106,6 +124,17 @@ systemctl --user daemon-reload && systemctl --user start halny-vibe-deck
 
 Desktop installs (install script) can update in place from Settings.
 
+From **v1.0.29** a systemd deployment can update in place too: open
+**Settings → Updates** in the web UI and click update — the app downloads
+the Linux zip, unpacks it over its own directory (safe on Linux: the
+kernel keeps the old inode mapped) and then asks systemd to restart the
+unit, which re-executes the freshly unpacked binary. Do **not** use the
+in-app update on a server with versions older than 1.0.29 — the relaunch
+step leaves the service down.
+
+Keep the previous version folder as a rollback: point the unit's
+`ExecStart` back at it, then `daemon-reload` and restart.
+
 ## Security notes
 
 - Passwords stored as **scrypt + random salt** in the app config — never in plaintext
@@ -123,3 +152,6 @@ Desktop installs (install script) can update in place from Settings.
 | AppImages require FUSE | Extract with `--appimage-extract` (step 1) or use the Linux zip |
 | `AppRun: not found` | The zip layout has no `AppRun` — call the `halny-vibe-deck` binary directly instead (works for both layouts) |
 | Port already in use | Change with `--port`, or stop the old instance |
+| Reverse proxy reports 521; process alive but no response | Wedged main loop — with the v1.0.28 watchdog unit systemd restarts it within 90 s; look for `[loop]` lag lines in the journal (v1.0.29+) to find the cause |
+| `journalctl --user` shows no new entries | Read logs via `sudo journalctl _UID=<uid> --since '...'` instead |
+| In-app update left the service down | Fixed in v1.0.29 (systemd-aware restart); on older versions update manually (section 6) |
